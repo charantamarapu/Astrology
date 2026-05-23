@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nakshatra | Cosmic Blueprint</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500&family=Raleway:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--rose:#e879a0;--violet:#9b59d0;--gold:#f0c060;--deep:#08000f;--card:rgba(255,255,255,0.05);--border:rgba(200,140,255,0.18);--text:#f0e4ff;--muted:#b09acc;--accent:#d4a0ff;}
+.wrap{font-family:'Raleway',sans-serif;background:var(--deep);min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0;}
+canvas#cosmicCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;animation:orbFloat 8s ease-in-out infinite alternate;}
+.orb1{width:300px;height:300px;background:rgba(155,89,208,0.22);top:-90px;left:-90px;animation-delay:0s;}
+.orb2{width:240px;height:240px;background:rgba(232,121,160,0.18);bottom:-70px;right:-70px;animation-delay:-3s;}
+.orb3{width:170px;height:170px;background:rgba(240,192,96,0.1);top:40%;left:58%;animation-delay:-5s;}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1);}to{transform:translate(22px,30px) scale(1.1);}}
+.screen{display:none;flex-direction:column;align-items:center;width:100%;max-width:440px;padding:2.5rem 1.25rem 3rem;position:relative;z-index:2;animation:screenIn 0.8s cubic-bezier(0.16,1,0.3,1) both;}
+.screen.active{display:flex;}
+@keyframes screenIn{from{opacity:0;transform:translateY(28px) scale(0.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.brand{text-align:center;margin-bottom:2rem;}
+.brand-icon{width:72px;height:72px;background:linear-gradient(135deg,rgba(155,89,208,0.28),rgba(232,121,160,0.25));border:0.5px solid rgba(200,140,255,0.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 1rem;animation:iconPulse 3s ease-in-out infinite;position:relative;}
+.brand-icon::after{content:'';position:absolute;inset:-8px;border-radius:50%;border:0.5px solid rgba(200,140,255,0.13);animation:ringExpand 3s ease-in-out infinite;}
+@keyframes iconPulse{0%,100%{box-shadow:0 0 0 0 rgba(155,89,208,0.3);}50%{box-shadow:0 0 28px 6px rgba(155,89,208,0.18);}}
+@keyframes ringExpand{0%,100%{transform:scale(1);opacity:0.6;}50%{transform:scale(1.18);opacity:0.15;}}
+.brand-name{font-family:'Cinzel',serif;font-size:20px;font-weight:400;color:var(--accent);letter-spacing:5px;text-transform:uppercase;margin-bottom:5px;}
+.brand-tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--muted);letter-spacing:0.5px;}
+.glass-card{background:rgba(255,255,255,0.04);border:0.5px solid var(--border);border-radius:22px;padding:1.875rem 1.5rem;width:100%;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:relative;overflow:hidden;}
+.glass-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,140,255,0.45),transparent);}
+.field{margin-bottom:1.375rem;}
+.field-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px;display:block;}
+.field-input{width:100%;background:rgba(255,255,255,0.06);border:0.5px solid rgba(180,120,255,0.3);border-radius:13px;padding:14px 16px;color:var(--text);font-family:'Raleway',sans-serif;font-size:16px;outline:none;transition:all 0.3s ease;-webkit-appearance:none;}
+.field-input::placeholder{color:rgba(176,154,204,0.38);font-style:italic;}
+.field-input:focus{border-color:rgba(200,140,255,0.75);background:rgba(255,255,255,0.09);box-shadow:0 0 0 3px rgba(155,89,208,0.14);}
+.field-hint{font-size:11px;color:rgba(176,154,204,0.45);font-style:italic;margin-top:7px;display:flex;align-items:center;gap:5px;}
+.cta-btn{width:100%;padding:16px;background:transparent;border:0.5px solid rgba(200,140,255,0.5);border-radius:14px;color:var(--accent);font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;cursor:pointer;position:relative;overflow:hidden;transition:all 0.3s ease;margin-top:0.25rem;-webkit-tap-highlight-color:transparent;}
+.cta-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(155,89,208,0.15),rgba(232,121,160,0.15));opacity:0;transition:opacity 0.3s;}
+.cta-btn:hover::before,.cta-btn:active::before{opacity:1;}
+.cta-btn:active{transform:scale(0.98);}
+.cta-hint{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:rgba(176,154,204,0.45);margin-top:1rem;}
+.divider{display:flex;align-items:center;gap:12px;margin:1.5rem 0 0;color:rgba(176,154,204,0.28);font-size:11px;letter-spacing:3px;}
+.divider::before,.divider::after{content:'';flex:1;height:0.5px;background:linear-gradient(90deg,transparent,rgba(200,140,255,0.2),transparent);}
+.loading-screen{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:400px;width:100%;z-index:2;position:relative;}
+.crystal-ball{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 33% 33%,rgba(210,170,255,0.4),rgba(100,40,180,0.3),rgba(20,0,40,0.85));border:0.5px solid rgba(200,140,255,0.4);display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:1.75rem;animation:crystalPulse 2s ease-in-out infinite;}
+@keyframes crystalPulse{0%,100%{box-shadow:0 0 20px rgba(155,89,208,0.28),0 0 60px rgba(155,89,208,0.08);}50%{box-shadow:0 0 50px rgba(155,89,208,0.5),0 0 90px rgba(155,89,208,0.18);}}
+.loading-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--accent);margin-bottom:1.75rem;min-width:220px;text-align:center;transition:opacity 0.3s;}
+.dots{display:flex;gap:10px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--violet);animation:dotBounce 1.4s ease-in-out infinite;}
+.dot:nth-child(2){animation-delay:.22s;background:var(--rose);}
+.dot:nth-child(3){animation-delay:.44s;background:var(--gold);}
+@keyframes dotBounce{0%,80%,100%{transform:scale(0.55);opacity:0.35;}40%{transform:scale(1.2);opacity:1;}}
+.gen-header{text-align:center;margin-bottom:1.75rem;}
+.gen-orb{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,rgba(100,60,160,0.38),rgba(60,20,100,0.6));border:0.5px solid rgba(180,120,220,0.38);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 1.1rem;animation:iconPulse 3s ease-in-out infinite;}
+.gen-title{font-family:'Cinzel',serif;font-size:20px;font-weight:400;color:var(--text);letter-spacing:2px;margin-bottom:5px;}
+.gen-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--muted);}
+.reading-grid{display:flex;flex-direction:column;gap:10px;width:100%;margin-bottom:1.375rem;}
+.reading-card{background:rgba(255,255,255,0.04);border:0.5px solid rgba(180,120,255,0.15);border-radius:17px;padding:1rem 1.125rem;display:flex;gap:13px;align-items:flex-start;animation:cardIn 0.65s cubic-bezier(0.16,1,0.3,1) both;transition:border-color 0.3s,background 0.3s;}
+.reading-card:hover{border-color:rgba(180,120,255,0.32);background:rgba(255,255,255,0.06);}
+.reading-card:nth-child(1){animation-delay:.08s;}.reading-card:nth-child(2){animation-delay:.18s;}.reading-card:nth-child(3){animation-delay:.28s;}.reading-card:nth-child(4){animation-delay:.38s;}.reading-card:nth-child(5){animation-delay:.48s;}.reading-card:nth-child(6){animation-delay:.58s;}
+@keyframes cardIn{from{opacity:0;transform:translateX(-18px) scale(0.95);}to{opacity:1;transform:translateX(0) scale(1);}}
+.rc-icon{width:38px;height:38px;min-width:38px;border-radius:11px;background:rgba(155,89,208,0.14);border:0.5px solid rgba(180,120,255,0.2);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.rc-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;color:rgba(176,154,204,0.65);text-transform:uppercase;margin-bottom:4px;}
+.rc-text{font-size:13px;color:var(--text);line-height:1.68;font-weight:300;}
+.quote-box{background:rgba(155,89,208,0.07);border:0.5px solid rgba(155,89,208,0.22);border-left:2px solid var(--violet);border-radius:0 15px 15px 0;padding:1.125rem 1.25rem;width:100%;margin-bottom:1.375rem;animation:cardIn 0.65s cubic-bezier(0.16,1,0.3,1) 0.68s both;}
+.quote-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--accent);line-height:1.8;}
+.secondary-btn{background:transparent;border:0.5px solid rgba(180,120,255,0.3);border-radius:13px;color:var(--muted);font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.5px;padding:13px 28px;cursor:pointer;transition:all 0.3s;animation:cardIn 0.65s cubic-bezier(0.16,1,0.3,1) 0.8s both;-webkit-tap-highlight-color:transparent;}
+.secondary-btn:hover{border-color:rgba(200,140,255,0.55);color:var(--accent);}
+.secondary-btn:active{transform:scale(0.97);}
+
+/* Proposal Specific Styles */
+.love-header{text-align:center;margin-bottom:1.5rem;width:100%;}
+.heart-anim{font-size:68px;display:block;margin-bottom:0.75rem;animation:heartBeat 1.5s ease-in-out infinite;filter:drop-shadow(0 0 22px rgba(232,121,160,0.55));}
+@keyframes heartBeat{0%,100%{transform:scale(1);}14%{transform:scale(1.2);}28%{transform:scale(1);}42%{transform:scale(1.13);}70%{transform:scale(1);}}
+.love-title{font-family:'Cinzel',serif;font-size:28px;font-weight:400;letter-spacing:4px;background:linear-gradient(135deg,#f0c060,#e879a0,#d4a0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;line-height:1.25;}
+.love-forever{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:rgba(200,160,255,0.8);letter-spacing:1px;margin-bottom:1.75rem;}
+.proposal-gif{width:100%;max-width:260px;border-radius:20px;margin:0 auto 1.5rem;display:block;animation:cardIn 0.7s cubic-bezier(0.16,1,0.3,1) 0.2s both;box-shadow: 0 10px 30px rgba(0,0,0,0.3);}
+.proposal-text{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--text);line-height:1.6;margin-bottom:2rem;animation:cardIn 0.7s cubic-bezier(0.16,1,0.3,1) 0.4s both;}
+.yes-btn{background:linear-gradient(135deg,rgba(232,121,160,0.25),rgba(155,89,208,0.25));border:1px solid rgba(232,121,160,0.6);font-size:16px;padding:18px;animation:cardIn 0.7s cubic-bezier(0.16,1,0.3,1) 0.6s both;font-weight:600;letter-spacing:3px;box-shadow: 0 0 15px rgba(232,121,160,0.2);}
+.yes-btn:hover{background:linear-gradient(135deg,rgba(232,121,160,0.4),rgba(155,89,208,0.4));box-shadow: 0 0 25px rgba(232,121,160,0.4);}
+
+.confetti-wrap{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.cp{position:absolute;border-radius:2px;animation:cpFall linear forwards;top:-10px;}
+@keyframes cpFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(900px) rotate(560deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="wrap">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <canvas id="cosmicCanvas"></canvas>
+  <div class="confetti-wrap" id="confettiWrap"></div>
+
+  <div class="screen active" id="homeScreen">
+    <div class="brand">
+      <div class="brand-icon">✨</div>
+      <div class="brand-name">Nakshatra</div>
+      <div class="brand-tagline">your cosmic blueprint awaits</div>
+    </div>
+    <div class="glass-card">
+      <div class="field">
+        <label class="field-label">Your name</label>
+        <input class="field-input" id="nameInput" type="text" placeholder="Enter your full name…" autocomplete="off" autocorrect="off" />
+        <div class="field-hint">✦ the stars only need your first letter</div>
+      </div>
+      <div class="field" style="margin-bottom:1.5rem;">
+        <label class="field-label">Date of birth</label>
+        <input class="field-input" id="dobInput" type="text" placeholder="DD / MM / YYYY" maxlength="10" autocomplete="off" inputmode="numeric" />
+      </div>
+      <button class="cta-btn" onclick="startReading()">✦ Reveal My Cosmic Destiny ✦</button>
+      <p class="cta-hint">The stars remember every soul born under them</p>
+      <div class="divider">✦ ✦ ✦</div>
+    </div>
+  </div>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="crystal-ball">🔮</div>
+    <div class="loading-text" id="loadingText">Reading the stars…</div>
+    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  </div>
+
+  <div class="screen" id="generalScreen">
+    <div class="gen-header">
+      <div class="gen-orb">🌙</div>
+      <div class="gen-title">Your Cosmic Blueprint</div>
+      <div class="gen-sub">the universe has spoken</div>
+    </div>
+    <div class="reading-grid">
+      <div class="reading-card"><div class="rc-icon">🌅</div><div><div class="rc-label">Future Forecast</div><div class="rc-text">A radiant future is written in your stars. Every struggle you have endured is quietly building something remarkable for you.</div></div></div>
+      <div class="reading-card"><div class="rc-icon">⚡</div><div><div class="rc-label">Life Path</div><div class="rc-text">You have walked through fire that others cannot imagine. Life has tested you in ways that have made you quietly unbreakable.</div></div></div>
+      <div class="reading-card"><div class="rc-icon">💰</div><div><div class="rc-label">Wealth Energy</div><div class="rc-text">Money flows toward you, yet slips away like water. Your earning power is strong — but saving requires turning your energy inward.</div></div></div>
+      <div class="reading-card"><div class="rc-icon">💔</div><div><div class="rc-label">Trust & Betrayal</div><div class="rc-text">You have trusted people who did not deserve it. You were not naive — you simply loved with a rare and beautiful purity.</div></div></div>
+      <div class="reading-card"><div class="rc-icon">🕊️</div><div><div class="rc-label">Inner Nature</div><div class="rc-text">Beneath your strong exterior lives a soul that is deeply soft and tender. Few are lucky enough to ever see your true warmth.</div></div></div>
+      <div class="reading-card"><div class="rc-icon">🌌</div><div><div class="rc-label">Spiritual Alignment</div><div class="rc-text">Your energy is magnetic. The right people, the right doors, and the love you truly deserve are slowly aligning in your favor.</div></div></div>
+    </div>
+    <div class="quote-box"><div class="quote-text">"You are stronger than you believe, more loved than you realize, and closer to your breakthrough than you think. Keep going — the universe has not forgotten you."</div></div>
+    <button class="secondary-btn" onclick="resetApp()">✦ Try Another Reading ✦</button>
+  </div>
+
+  <div class="screen" id="surpriseScreen">
+    <div class="love-header">
+      <span class="heart-anim">💍</span>
+      <div class="love-title">You're my main branch. I've committed my heart, and through every push and pull, I'll always resolve our merge conflicts.</div>
+      <div class="love-forever">✦ written in the stars, forever ✦</div>
+    </div>
+    
+    <img src="https://media.tenor.com/1abjJLMGtMcAAAA1/flamez-%26-ivo-anime-hug.webp" alt="Cute Proposal" class="proposal-gif" id="proposalGif">
+    
+    <div class="proposal-text" id="proposalText">
+      You are the best thing that has ever happened to me.<br>
+      Let's make this forever.
+    </div>
+    
+    <button class="cta-btn yes-btn" id="yesBtn" onclick="sheSaidYes()">✦ YES! ✦</button>
+  </div>
+</div>
+
+<script>
+(function initStars(){
+  const canvas=document.getElementById('cosmicCanvas'),ctx=canvas.getContext('2d');let stars=[];
+  function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight||600;stars=[];for(let i=0;i<80;i++)stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2+0.2,a:Math.random(),s:(Math.random()-0.5)*0.009});}
+  resize();window.addEventListener('resize',resize);
+  function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(s=>{s.a=Math.max(0.05,Math.min(0.9,s.a+s.s));if(s.a<=0.05||s.a>=0.9)s.s*=-1;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(220,200,255,${s.a})`;ctx.fill();});requestAnimationFrame(draw);}
+  draw();
+})();
+
+const dobInput = document.getElementById('dobInput');
+dobInput.addEventListener('input', function(e) {
+  if (e.inputType === 'deleteContentBackward') return;
+  let v = e.target.value.replace(/\D/g, '');
+  let formatted = '';
+  if (v.length > 0) formatted += v.substring(0, 2);
+  if (v.length > 2) formatted += '/' + v.substring(2, 4);
+  if (v.length > 4) formatted += '/' + v.substring(4, 8);
+  e.target.value = formatted;
+});
+
+const loadingMsgs=['Aligning your planets…','Reading the stars…','Decoding your soul…','Almost there…'];
+let msgIdx=0;
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('loadingScreen').style.display='none';
+  if(id==='loadingScreen'){document.getElementById('loadingScreen').style.display='flex';}
+  else{document.getElementById(id).classList.add('active');}
+}
+
+function startReading(){
+  const rawName=document.getElementById('nameInput').value.trim();
+  const dob=document.getElementById('dobInput').value.trim();
+  if(!rawName||!dob){
+    ['nameInput','dobInput'].forEach(function(id){const el=document.getElementById(id);if(!el.value.trim()){el.style.borderColor='rgba(248,113,113,0.65)';el.style.boxShadow='0 0 0 3px rgba(248,113,113,0.1)';setTimeout(function(){el.style.borderColor='';el.style.boxShadow='';},1800);}});
+    return;
+  }
+  
+  const firstLetter=rawName.charAt(0).toUpperCase();
+
+  showScreen('loadingScreen');
+  msgIdx=0;
+  const lt=document.getElementById('loadingText');
+  lt.textContent=loadingMsgs[0];
+  const interval=setInterval(function(){msgIdx=(msgIdx+1)%loadingMsgs.length;lt.style.opacity='0';setTimeout(function(){lt.textContent=loadingMsgs[msgIdx];lt.style.opacity='1';},160);},750);
+
+  setTimeout(function(){
+    clearInterval(interval);
+    document.getElementById('loadingScreen').style.display='none';
+    if(firstLetter==='D'&&dob==='22/12/1999'){
+      spawnConfetti();
+      showScreen('surpriseScreen');
+    }
+    else{showScreen('generalScreen');}
+  },2900);
+}
+
+function resetApp(){document.getElementById('nameInput').value='';document.getElementById('dobInput').value='';showScreen('homeScreen');}
+
+function spawnConfetti(){
+  const wrap=document.getElementById('confettiWrap');
+  const colors=['#e879a0','#9b59d0','#f0c060','#d4a0ff','#ff8fab','#c77dff'];
+  for(let i=0;i<75;i++){const c=document.createElement('div');c.className='cp';c.style.left=(Math.random()*100)+'%';c.style.width=(5+Math.random()*10)+'px';c.style.height=(5+Math.random()*10)+'px';c.style.background=colors[Math.floor(Math.random()*colors.length)];c.style.animationDuration=(2+Math.random()*3)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';c.style.borderRadius=Math.random()>0.45?'50%':'2px';wrap.appendChild(c);setTimeout(function(){c.remove();},6000);}
+}
+
+// Function that runs when she clicks YES
+function sheSaidYes() {
+  document.getElementById('proposalText').innerHTML = "She said YES! 💖<br>I love you infinitely.";
+  document.getElementById('proposalGif').src = "https://media.tenor.com/1abjJLMGtMcAAAA1/flamez-%26-ivo-anime-hug.webp"; // Changes to hugging cats
+  document.getElementById('yesBtn').style.display = 'none';
+  
+  // Extra celebration confetti
+  spawnConfetti();
+  setTimeout(spawnConfetti, 1500);
+  setTimeout(spawnConfetti, 3000);
+}
+</script>
+</body>
+</html>
